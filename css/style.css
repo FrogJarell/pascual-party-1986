@@ -779,6 +779,24 @@ h2{
   transition:transform 0.2s ease;
 }
 
+.gallery-heading{
+  font-family:'Yellowtail',cursive;
+  color:#b23a2e;
+  font-size:1.8rem;
+  text-align:center;
+  margin:24px 0 8px;
+}
+
+/* Photobooth photos are portrait and include a caption strip; don't crop them. */
+.gallery-grid--booth .gallery-item{
+  aspect-ratio:3/4;
+}
+
+.gallery-grid--booth .gallery-img{
+  object-fit:contain;
+  background:#f3ead9;
+}
+
 .gallery-item:hover .gallery-img{
   transform:scale(1.05);
 }
