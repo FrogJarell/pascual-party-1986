@@ -32,7 +32,7 @@
 
       <div class="title-block">
         <h1>Party Games & Contests</h1>
-        <div class="subtitle">Day 1 — 8:00 PM Onwards</div>
+        <div class="subtitle">Day 1 — 8:00–9:30 PM</div>
         <div class="venue-info">
           Fun, laughter, and friendly competition — 80's style!
         </div>
@@ -41,80 +41,42 @@
       <div class="rule"></div>
 
       <!-- MAIN GAMES -->
-      <div class="section-title">Main Games (Host-Organized)</div>
+      <div class="section-title">Party Games</div>
 
-      <!-- Timer Challenge -->
+      <!-- Pattern Stack Showdown -->
       <div class="game-card">
-        <h3>Timer Challenge</h3>
-        <p class="game-desc">Two players. One goal time. No looking!</p>
+        <h3>Pattern Stack Showdown</h3>
+        <p class="game-desc">Copy the pattern. Stack fast. Ring the bell!</p>
         <div class="game-rules">
           <p><strong>How it works:</strong></p>
           <ul>
-            <li>Host sets a goal time (e.g., 4 seconds)</li>
-            <li>Each player has a buzzer — press when you THINK the time is up</li>
-            <li>You CANNOT see the timer!</li>
-            <li>Closest to the goal time wins the round</li>
+            <li>Teams use colored cups — green, blue, orange, magenta, yellow, and violet</li>
+            <li>The host reveals a pattern card showing the cup design</li>
+            <li>Players copy the pattern exactly</li>
+            <li>Ring the bell as soon as the stack is complete — first correct stack wins!</li>
           </ul>
+          <p><strong>Play style:</strong> Teams can race side by side with two sets, or take turns on the same pattern with one set</p>
         </div>
       </div>
 
-      <!-- Interactive Timer Simulation -->
-      <div class="timer-game" id="timer-game">
-        <div class="timer-header">
-          <h4>Try the Timer Challenge!</h4>
-          <p class="timer-sub">Press STOP as close to the target time as you can</p>
-        </div>
-
-        <div class="timer-display">
-          <div class="timer-target">
-            <span class="timer-label">Target</span>
-            <span class="timer-value" id="timer-target">5.00s</span>
-          </div>
-          <div class="timer-current">
-            <span class="timer-label">Your Time</span>
-            <span class="timer-value" id="timer-elapsed">--</span>
-          </div>
-        </div>
-
-        <div class="timer-status" id="timer-status">Press START to begin!</div>
-
-        <div class="timer-controls">
-          <button class="timer-btn timer-btn-start" id="timer-start" onclick="timerStart()">START</button>
-          <button class="timer-btn timer-btn-stop" id="timer-stop" onclick="timerStop()" disabled>STOP</button>
-        </div>
-
-        <div class="timer-result" id="timer-result" style="display:none;">
-          <div class="timer-result-label">Your time:</div>
-          <div class="timer-result-value" id="timer-result-value">0.00s</div>
-          <div class="timer-result-diff" id="timer-result-diff"></div>
-        </div>
-
-        <button class="timer-btn timer-btn-reset" id="timer-reset" onclick="timerReset()" style="display:none;">PLAY AGAIN</button>
-      </div>
-
-      <!-- A Quiet Place Challenge -->
+      <!-- Reverse Phrases -->
       <div class="game-card">
-        <h3>A Quiet Place Challenge</h3>
-        <p class="game-desc">One "alien" blindfolded with a pool noodle. Six players in squeaky crocs. Last survivor wins.</p>
+        <h3>Reverse Phrases</h3>
+        <p class="game-desc">Say it forward. Hear it backward. Guess the phrase!</p>
         <div class="game-rules">
           <p><strong>How it works:</strong></p>
           <ul>
-            <li>1 player is the "alien" — blindfolded, wears a helmet, and holds a pool noodle (for tagging)</li>
-            <li>Up to 6 players wear noisy custom crocs that squeak as they walk</li>
-            <li>The "alien" tries to catch players using only sound (like the movie!)</li>
-            <li>Last player surviving without being tagged wins</li>
+            <li>Host draws a card and keeps it hidden from the listener</li>
+            <li>A player reads the card into the app — it records up to 5 seconds and plays the phrase backward</li>
+            <li>The listener wears headphones on one ear masked by white noise + Christmas music, with one free-ear earbud for the reversed clip</li>
+            <li>The host plays the reversed clip 2–3 times</li>
+            <li>The listener guesses the original phrase out loud — closest guess wins!</li>
           </ul>
-          <p><strong>Props:</strong> Blindfold, helmet for "alien", pool noodle, noisy crocs for runners</p>
+          <p><strong>Cards:</strong> Three levels — word, phrase, song part</p>
         </div>
       </div>
 
       <p class="game-disclaimer"><em>Game details are subject to change based on final preparations and availability of props.</em></p>
-
-      <!-- OTHER GAMES -->
-      <div class="section-title">Other Games (Family-Contributed)</div>
-      <div class="notes">
-        <p><em>Each family is encouraged to contribute 1 game! Stay tuned for updates.</em></p>
-      </div>
 
       <!-- AWARDS -->
       <div class="section-title">Awards</div>
@@ -155,59 +117,6 @@
     <a href="gallery.html" class="tab">Gallery</a>
     <a href="contact.html" class="tab">Contact</a>
   </nav>
-
-  <script>
-    let timerStartTime = null;
-    let timerInterval = null;
-    let timerTarget = 5.0;
-    let timerRunning = false;
-
-    function timerStart(){
-      timerStartTime = Date.now();
-      timerRunning = true;
-      document.getElementById('timer-start').disabled = true;
-      document.getElementById('timer-stop').disabled = false;
-      document.getElementById('timer-status').textContent = 'Count in your head... press STOP at the right moment!';
-      document.getElementById('timer-elapsed').textContent = '--';
-      document.getElementById('timer-result').style.display = 'none';
-      document.getElementById('timer-reset').style.display = 'none';
-      document.querySelector('.timer-current').classList.add('running');
-    }
-
-    function timerStop(){
-      if(!timerRunning) return;
-      timerRunning = false;
-      const elapsed = (Date.now() - timerStartTime) / 1000;
-      const diff = Math.abs(elapsed - timerTarget);
-      document.getElementById('timer-stop').disabled = true;
-      document.getElementById('timer-elapsed').textContent = elapsed.toFixed(2) + 's';
-      document.querySelector('.timer-current').classList.remove('running');
-      document.getElementById('timer-result').style.display = 'block';
-      document.getElementById('timer-result-value').textContent = elapsed.toFixed(2) + 's';
-      let diffText = '';
-      if(diff < 0.3) diffText = '🔥 INCREDIBLE! Almost perfect!';
-      else if(diff < 0.8) diffText = '👏 Great timing!';
-      else if(diff < 1.5) diffText = '👍 Not bad!';
-      else diffText = '😅 Keep practicing!';
-      document.getElementById('timer-result-diff').textContent = diffText + ' (off by ' + diff.toFixed(2) + 's)';
-      document.getElementById('timer-reset').style.display = 'inline-block';
-    }
-
-    function timerReset(){
-      timerRunning = false;
-      timerStartTime = null;
-      document.getElementById('timer-elapsed').textContent = '--';
-      document.getElementById('timer-status').textContent = 'Press START to begin!';
-      document.getElementById('timer-start').disabled = false;
-      document.getElementById('timer-stop').disabled = true;
-      document.getElementById('timer-result').style.display = 'none';
-      document.getElementById('timer-reset').style.display = 'none';
-      document.querySelector('.timer-current').classList.remove('running');
-      // Randomize target between 3-8 seconds
-      timerTarget = Math.round((Math.random() * 5 + 3) * 10) / 10;
-      document.getElementById('timer-target').textContent = timerTarget.toFixed(2) + 's';
-    }
-  </script>
 
 </body>
 </html>
